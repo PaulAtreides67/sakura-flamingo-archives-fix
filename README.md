@@ -1,6 +1,7 @@
 # sfa_fix
 
-Small repair tool for **Sakura Flamingo Archives** (Xbox 360, title `4E5107D2`).
+**Sakura Flamingo Archives** (Xbox 360, title `4E5107D2`) is known to crash on modded Xbox 360s
+so i'm releasing this small repair tool for it.
 It fixes two issues in a **RAW-FILES** copy of the game on your PC. No game files are included.
 
 ## What it fixes

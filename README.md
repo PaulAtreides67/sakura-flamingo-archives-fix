@@ -7,54 +7,54 @@ It fixes two issues in a **RAW-FILES** copy of the game on your PC. No game file
 ## What it fixes
 
 1. **Chaos Field crash after character select** - In some copies of the game, one texture
-   (`chaosfield\Stage1\1_1boss_B_enjin.pvr`) has its 32-byte PVR header overwritten with pixel data.
-   The crash was found with a debugger. Retail discs have an intact file. `sfa_fix` restores the
-   correct header.
-2. **FATX filename limit** - Copying the raw files to a console FATX drive fails because 34 Radirgy
-   Noa motion files have names longer than FATX allows (42 characters). `sfa_fix` renames them to
-   shorter names.
+   (`chaosfield\Stage1\1_1boss_B_enjin.pvr`) is damaged. Retail discs have an intact file.
+   `sfa_fix` repairs it.
+2. **Copying to the console fails** - 34 Radirgy Noa files have names that are too long for the
+   console's hard drive. `sfa_fix` gives them shorter names.
 
-## Requirements
+## Installation
 
-- The game extracted as **RAW FILES** on a PC (the folder that contains `default.xex`).
-  For example, extract a GOD or ISO with your usual tools first.
-- `sfa_fix` does **not** edit GOD containers or ISO images directly.
+### What you need
 
-## Usage
+- A Windows PC.
+- The game extracted as **raw files** (the folder that contains `default.xex`). If you have a GOD
+  or ISO, extract it with your usual tools first. `sfa_fix` doesn't work on GOD or ISO files directly.
 
-- **Double-click** `sfa_fix.exe` from inside the game folder, or
-- **Drag and drop** the game folder onto `sfa_fix.exe`, or
-- Command line:
+### Steps
 
-  ```text
-  sfa_fix.exe [--check] [game folder]
-  ```
+1. Download `sfa_fix-1.0.zip` from the [Releases](../../releases) page and unzip it.
+2. Drag the game folder onto **`sfa_fix.exe`**. (Or copy `sfa_fix.exe` into the game folder and
+   double-click it.)
+3. Copy the game folder to your console as usual.
 
-`--check` reports what would be done and changes nothing.
+Running it again is safe: it reports that everything is already fixed.
 
-## What it changes
+**To undo the texture repair:** the original texture is saved next to it as `1_1boss_B_enjin.pvr.bak`.
 
-- **Texture fix:** writes only the 32-byte header of `chaosfield\Stage1\1_1boss_B_enjin.pvr`.
-  Before changing it, the original file is copied to `1_1boss_B_enjin.pvr.bak` (if the backup does
-  not already exist). The tool verifies the repaired file before finishing.
-- **Renames:** renames the 34 long Radirgy Noa motion files in place, in the same folders.
+## Technical details
+
+### What it changes
+
+- **Texture fix:** the file's 32-byte PVR header was overwritten with pixel data (found with a
+  debugger). The tool rewrites only that header, after copying the original file to
+  `1_1boss_B_enjin.pvr.bak` (if the backup does not already exist), and verifies the repaired file
+  before finishing.
+- **Renames:** the 34 Radirgy Noa motion files have names longer than FATX allows (42 characters).
+  They are renamed in place, in the same folders.
 
 The tool prints one line per action and a summary. Exit code is `0` when everything is fine, `1`
 otherwise.
 
-## Verify
-
-Run with `--check` after fixing:
+### Command line
 
 ```text
-sfa_fix.exe --check "C:\path\to\game"
+sfa_fix.exe [--check] [game folder]
 ```
 
-It should report the texture as already repaired/intact and the 34 files as already renamed.
+`--check` reports what would be done and changes nothing. After fixing, it should report the
+texture as already repaired/intact and the 34 files as already renamed.
 
-After that, copy the RAW FILES to your console as usual.
-
-## Building from source
+### Building from source
 
 The Windows `.exe` is built with MinGW-w64 in Docker (maintainer build; see `tools/build.sh`):
 
